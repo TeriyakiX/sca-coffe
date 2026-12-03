@@ -66,17 +66,26 @@ const routes = [
     { path: '/about', redirect: '/association' },
     { path: '/business', redirect: '/partners' },
 
-
     { path: '/:pathMatch(.*)*', redirect: '/' },
 ]
 
 const router = createRouter({
     history: createWebHistory(),
     routes,
-    scrollBehavior(to, from, savedPosition) {
-        if (savedPosition) return savedPosition
-        if (to.hash) return { el: to.hash, top: 90, behavior: 'smooth' }
-        return { top: 0 }
+ scrollBehavior(to, from, savedPosition) {
+        const target = savedPosition
+            ? savedPosition
+            : to.hash
+                ? { el: to.hash, top: 90, behavior: 'smooth' }
+                : { top: 0 }
+
+        if (to.path === from.path) {
+            return target
+        }
+
+        return new Promise((resolve) => {
+            setTimeout(() => resolve(target), 140)
+        })
     },
 })
 
@@ -95,7 +104,7 @@ router.beforeEach(async (to) => {
     return true
 })
 
-const BASE_TITLE = 'Ассоциация специалистов кофейной и чайной индустрии'
+const BASE_TITLE = 'Ассоциация специалистов и производителей кофейной и чайной индустрии'
 
 let firstNavigation = true
 
@@ -110,8 +119,6 @@ router.afterEach((to) => {
         return
     }
 
-    // У новостей и страниц заголовок приходит с сервера и точнее общего —
-    // на первой загрузке не затираем его, дальше страница выставит сама
     if (isFirst) {
         return
     }

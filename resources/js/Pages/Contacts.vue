@@ -17,6 +17,10 @@
                         <RouterLink to="/accreditation/apply" class="contacts__value">Предварительная заявка на аккредитацию</RouterLink>
                     </div>
                     <div class="contacts__item">
+                        <span class="contacts__label">Telegram</span>
+                        <a href="https://t.me/acti_russia" target="_blank" rel="noopener" class="contacts__value">@acti_russia</a>
+                    </div>
+                    <div class="contacts__item">
                         <span class="contacts__label">Рабочие группы</span>
                         <RouterLink to="/standards/working-group" class="contacts__value">Подать заявку эксперта</RouterLink>
                     </div>
@@ -34,22 +38,7 @@
                         <VFormField v-model="form.phone" label="Телефон" type="tel" hint="Необязательно" :error="errors.phone" />
                         <VFormField v-model="form.message" label="Сообщение" type="textarea" :error="errors.message" required wide />
                     </div>
-                    <label class="contacts__consent">
-                        <input v-model="consent" type="checkbox" required />
-                        <span>
-                            Согласен на обработку персональных данных в соответствии с
-                            <RouterLink to="/page/privacy" target="_blank" class="contacts__consent-link">
-                                политикой обработки персональных данных
-                            </RouterLink>.
-                        </span>
-                    </label>
-                    <label class="contacts__consent">
-                        <input v-model="marketingConsent" type="checkbox" />
-                        <span>
-                            Согласен получать информационные материалы Ассоциации.
-                            <em class="contacts__consent-note">Необязательно, можно отозвать в любой момент.</em>
-                        </span>
-                    </label>
+                    <VConsentCheckbox v-model="consent" />
                     <p v-if="formError" class="contacts__error">{{ formError }}</p>
                     <button type="submit" class="btn btn--primary contacts__submit" :disabled="!consent || sending">
                         {{ sending ? 'Отправляем…' : 'Отправить' }}
@@ -73,6 +62,7 @@ import VPageHero from '@/shared/components/ui/VPageHero.vue'
 import VContentSection from '@/shared/components/ui/VContentSection.vue'
 import VIcon from '@/shared/components/ui/VIcon.vue'
 import VFormField from '@/shared/components/form/VFormField.vue'
+import VConsentCheckbox from '@/shared/components/form/VConsentCheckbox.vue'
 import { useContentBlocks } from '@/shared/composables/useContentBlocks'
 import { sendContactRequest } from '@/shared/api/catalog'
 import { extractErrors } from '@/shared/api/http'
@@ -183,29 +173,6 @@ const reset = () => {
 
 .contacts__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
 
-.contacts__consent {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    margin-top: 20px;
-    font-size: 14px;
-    color: rgba(26, 26, 26, 0.7);
-}
-
-.contacts__consent input { margin-top: 3px; }
-
-.contacts__consent-link {
-    color: var(--color-primary);
-    text-decoration: underline;
-}
-
-.contacts__consent-note {
-    display: block;
-    margin-top: 2px;
-    font-size: 13px;
-    font-style: normal;
-    color: var(--color-gray);
-}
 .contacts__submit { margin-top: 20px; }
 .contacts__note { margin: 14px 0 22px; font-size: 13.5px; color: var(--color-gray); }
 .contacts__error { margin: 14px 0 0; font-size: 14px; color: var(--color-error); }

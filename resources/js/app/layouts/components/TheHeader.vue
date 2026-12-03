@@ -6,7 +6,7 @@
                     <VLogo :size="52" class="brand__logo" />
                     <div class="brand__info">
                         <span class="brand__subtitle">
-                            Ассоциация специалистов<br>
+                            Ассоциация специалистов и производителей<br>
                             кофейной и чайной индустрии
                         </span>
                     </div>
@@ -138,8 +138,6 @@ let dropdownTimer = null
 
 const infoPages = ref([])
 
-// Раздел 1 документа: «Реестры» вынесены из «Ещё» в основную навигацию —
-// раздел подчёркивает системность Ассоциации, даже пока реестры формируются.
 const menuItems = [
     { to: '/association',   label: 'Ассоциация' },
     { to: '/standards',     label: 'Профстандарты' },

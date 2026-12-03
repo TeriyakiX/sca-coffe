@@ -1,5 +1,6 @@
 <template>
     <MainLayout>
+        <VLoadError v-if="failed" :on-retry="load" />
         <HeroSection :block="block('home.hero')" />
         <VWhySection :block="block('home.why')" />
         <VDirectionsSection :block="block('home.directions')" />
@@ -33,7 +34,14 @@ import { VMembershipSection } from '@/modules/membership'
 import { VAccreditationSection } from '@/modules/accreditation'
 import { VNewsSection } from '@/modules/news'
 import { VPartnersSection } from '@/modules/partners'
+import VLoadError from '@/shared/components/ui/VLoadError.vue'
 import { useContentBlocks } from '@/shared/composables/useContentBlocks'
 
-const { block } = useContentBlocks()
+const { block, failed, load } = useContentBlocks([
+    'home',
+    'standards',
+    'membership',
+    'accreditation',
+    'partners',
+])
 </script>

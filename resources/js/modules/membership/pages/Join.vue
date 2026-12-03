@@ -25,32 +25,14 @@
                             wide
                         />
                     </div>
-                    <label class="join__consent join__consent--optional">
-                        <input v-model="expertInterest" type="checkbox" />
+                    <label class="join__option">
+                        <input v-model="expertInterest" type="checkbox" class="join__option-input" />
                         <span>
                             Хочу участвовать в работе экспертной группы по разработке профессиональных стандартов.
-                            <em class="join__consent-note">
-                                Ассоциация свяжется отдельно и предложит заполнить
-                                <RouterLink to="/standards/working-group" class="join__consent-link">заявку эксперта</RouterLink>.
-                            </em>
+                            <em class="join__option-note">Ассоциация свяжется отдельно и предложит заполнить заявку эксперта.</em>
                         </span>
                     </label>
-                    <label class="join__consent">
-                        <input v-model="consent" type="checkbox" required />
-                        <span>
-                            Согласен на обработку персональных данных в соответствии с
-                            <RouterLink to="/page/privacy" target="_blank" class="join__consent-link">
-                                политикой обработки персональных данных
-                            </RouterLink>.
-                        </span>
-                    </label>
-                    <label class="join__consent join__consent--optional">
-                        <input v-model="marketingConsent" type="checkbox" />
-                        <span>
-                            Согласен получать информационные материалы Ассоциации.
-                            <em class="join__consent-note">Необязательно, можно отозвать в любой момент.</em>
-                        </span>
-                    </label>
+                    <VConsentCheckbox v-model="consent" />
                     <p v-if="formError" class="join__error">{{ formError }}</p>
                     <button type="submit" class="btn btn--primary join__submit" :disabled="!consent || sending">
                         {{ sending ? 'Отправляем…' : 'Отправить анкету' }}
@@ -86,6 +68,7 @@ import VCheckList from '@/shared/components/ui/VCheckList.vue'
 import VSteps from '@/shared/components/ui/VSteps.vue'
 import VIcon from '@/shared/components/ui/VIcon.vue'
 import VFormField from '@/shared/components/form/VFormField.vue'
+import VConsentCheckbox from '@/shared/components/form/VConsentCheckbox.vue'
 import { useContentBlocks } from '@/shared/composables/useContentBlocks'
 import { sendMembershipApplication } from '@/shared/api/catalog'
 import { extractErrors } from '@/shared/api/http'
@@ -169,6 +152,26 @@ const reset = () => {
 }
 </script>
 <style scoped>
+.join__option {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 22px;
+    font-size: 14px;
+    line-height: 1.55;
+    color: rgba(26, 26, 26, 0.7);
+    cursor: pointer;
+}
+
+.join__option-input { margin-top: 3px; flex-shrink: 0; }
+
+.join__option-note {
+    display: block;
+    margin-top: 2px;
+    font-size: 13px;
+    font-style: normal;
+    color: var(--color-gray);
+}
 .join {
     display: grid;
     grid-template-columns: 1.6fr 1fr;
@@ -180,33 +183,6 @@ const reset = () => {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 18px;
-}
-
-.join__consent {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    margin-top: 22px;
-    font-size: 14px;
-    line-height: 1.55;
-    color: rgba(26, 26, 26, 0.7);
-}
-
-.join__consent input { margin-top: 3px; flex-shrink: 0; }
-
-.join__consent--optional { margin-top: 12px; }
-
-.join__consent-link {
-    color: var(--color-primary);
-    text-decoration: underline;
-}
-
-.join__consent-note {
-    display: block;
-    margin-top: 2px;
-    font-size: 13px;
-    font-style: normal;
-    color: var(--color-gray);
 }
 
 .join__submit { margin-top: 22px; }

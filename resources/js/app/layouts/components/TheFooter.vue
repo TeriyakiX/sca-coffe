@@ -25,9 +25,12 @@
 
             <div class="footer__bottom">
                 <p class="footer__copyright">
-                    © {{ year }} Ассоциация специалистов кофейной и чайной индустрии
+                    © {{ year }} Ассоциация специалистов и производителей кофейной и чайной индустрии
                 </p>
-                <a href="mailto:academybarista@ya.ru" class="footer__mail">academybarista@ya.ru</a>
+                <div class="footer__contacts">
+                    <a href="https://t.me/acti_russia" target="_blank" rel="noopener" class="footer__social">Telegram</a>
+                    <a href="mailto:academybarista@ya.ru" class="footer__mail">academybarista@ya.ru</a>
+                </div>
             </div>
         </div>
     </footer>
@@ -75,8 +78,8 @@ const columns = [
             { to: '/page/management', label: 'Руководство и педагогический состав' },
             { to: '/page/documents', label: 'Документы Ассоциации' },
             { to: '/page/finance', label: 'Отчёты' },
-            { to: '/page/privacy', label: 'Политика конфиденциальности' },
-            { to: '/page/cookies', label: 'Политика использования cookies' },
+            { to: '/page/privacy', label: 'Политика обработки персональных данных' },
+            { to: '/page/consent', label: 'Согласие на обработку данных' },
         ],
     },
 ]
@@ -172,6 +175,17 @@ onUnmounted(() => {
     color: rgba(255, 255, 255, 0.45);
     margin: 0;
 }
+
+.footer__contacts { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+
+.footer__social {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--color-primary-light);
+    text-decoration: none;
+}
+
+.footer__social:hover { color: #fff; }
 
 .footer__mail {
     font-size: 13.5px;

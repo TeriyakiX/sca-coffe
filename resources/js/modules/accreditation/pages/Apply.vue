@@ -57,23 +57,7 @@
                             wide
                         />
                     </div>
-                    <label class="apply__consent">
-                        <input v-model="consent" type="checkbox" required />
-                        <span>
-                            Согласен на обработку персональных данных и передачу сведений для рассмотрения заявки
-                            в соответствии с
-                            <RouterLink to="/page/privacy" target="_blank" class="apply__consent-link">
-                                политикой обработки персональных данных
-                            </RouterLink>.
-                        </span>
-                    </label>
-                    <label class="apply__consent apply__consent--optional">
-                        <input v-model="marketingConsent" type="checkbox" />
-                        <span>
-                            Согласен получать новости о разработке процедуры аккредитации.
-                            <em class="apply__consent-note">Необязательно, можно отозвать в любой момент.</em>
-                        </span>
-                    </label>
+                    <VConsentCheckbox v-model="consent" />
                     <p v-if="formError" class="apply__error">{{ formError }}</p>
                     <button type="submit" class="btn btn--primary apply__submit" :disabled="!consent || sending">
                         {{ sending ? 'Отправляем…' : 'Отправить предварительную заявку' }}
@@ -109,6 +93,7 @@ import VCheckList from '@/shared/components/ui/VCheckList.vue'
 import VSteps from '@/shared/components/ui/VSteps.vue'
 import VIcon from '@/shared/components/ui/VIcon.vue'
 import VFormField from '@/shared/components/form/VFormField.vue'
+import VConsentCheckbox from '@/shared/components/form/VConsentCheckbox.vue'
 import { useContentBlocks } from '@/shared/composables/useContentBlocks'
 import { sendAccreditationApplication } from '@/shared/api/catalog'
 import { extractErrors } from '@/shared/api/http'
@@ -202,33 +187,6 @@ const reset = () => {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 18px;
-}
-
-.apply__consent {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    margin-top: 22px;
-    font-size: 14px;
-    line-height: 1.55;
-    color: rgba(26, 26, 26, 0.7);
-}
-
-.apply__consent input { margin-top: 3px; flex-shrink: 0; }
-
-.apply__consent-link {
-    color: var(--color-primary);
-    text-decoration: underline;
-}
-
-.apply__consent--optional { margin-top: 12px; }
-
-.apply__consent-note {
-    display: block;
-    margin-top: 2px;
-    font-size: 13px;
-    font-style: normal;
-    color: var(--color-gray);
 }
 
 .apply__submit { margin-top: 22px; }

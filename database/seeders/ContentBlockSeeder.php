@@ -51,7 +51,7 @@ final class ContentBlockSeeder extends Seeder
             [
                 ContentBlock::KEY => 'home.hero',
                 ContentBlock::SECTION => $section,
-                ContentBlock::TITLE => 'Ассоциация специалистов кофейной и чайной индустрии',
+                ContentBlock::TITLE => 'Ассоциация специалистов и производителей кофейной и чайной индустрии',
                 ContentBlock::SUBTITLE => 'Разрабатываем профессиональные стандарты, объединяем экспертов отрасли и создаём систему аккредитации, обучения и подтверждения квалификации.',
                 ContentBlock::BODY => 'Профстандарты · Аккредитация · Квалификации · Реестры · Профессиональное сообщество',
                 ContentBlock::ITEMS => [
@@ -119,7 +119,7 @@ final class ContentBlockSeeder extends Seeder
                 ContentBlock::KEY => 'association.hero',
                 ContentBlock::SECTION => $section,
                 ContentBlock::TITLE => 'О нас',
-                ContentBlock::SUBTITLE => 'Ассоциация специалистов кофейной и чайной индустрии создана для разработки профессиональных стандартов, развития системы подготовки специалистов и объединения экспертного сообщества отрасли.',
+                ContentBlock::SUBTITLE => 'Ассоциация специалистов и производителей кофейной и чайной индустрии создана для разработки профессиональных стандартов, развития системы подготовки специалистов и объединения экспертного сообщества отрасли.',
             ],
             [
                 ContentBlock::KEY => 'association.mission',
@@ -182,8 +182,7 @@ final class ContentBlockSeeder extends Seeder
                 ContentBlock::KEY => 'association.team',
                 ContentBlock::SECTION => $section,
                 ContentBlock::TITLE => 'Руководство и экспертный совет',
-                // Пусто намеренно: до утверждения состава раздел не публикуется.
-                // Заполнить карточками с ФИО, должностью, справкой и ролью — тогда блок появится сам.
+
                 ContentBlock::ITEMS => [],
             ],
             [
@@ -429,7 +428,7 @@ final class ContentBlockSeeder extends Seeder
             [
                 ContentBlock::KEY => 'accreditation.center-requirements',
                 ContentBlock::SECTION => $section,
-                // «Предварительные», а не «обязательные»: положение ещё не утверждено
+
                 ContentBlock::TITLE => 'Предварительные требования к учебным центрам',
                 ContentBlock::ITEMS => [
                     ['title' => 'Программа подготовки, основанная на проектах или утверждённых профессиональных требованиях.'],
@@ -559,8 +558,7 @@ final class ContentBlockSeeder extends Seeder
                 ContentBlock::KEY => 'education.where',
                 ContentBlock::SECTION => $section,
                 ContentBlock::TITLE => 'Где пройти обучение',
-                // Помета документа: до запуска аккредитации нельзя называть
-                // какие-либо центры аккредитованными или утверждёнными
+
                 ContentBlock::BODY => 'Перечень учебных центров появится после утверждения и запуска процедуры аккредитации. До этого Ассоциация не подтверждает статус каких-либо центров как аккредитованных.',
             ],
         ];
@@ -647,7 +645,7 @@ final class ContentBlockSeeder extends Seeder
             [
                 ContentBlock::KEY => 'partners.benefits',
                 ContentBlock::SECTION => $section,
-                // До первых подтверждённых предложений скидки не обещаем (помета документа)
+
                 ContentBlock::TITLE => 'Форматы сотрудничества',
                 ContentBlock::SUBTITLE => 'Партнёрская программа формируется. Условия согласуются индивидуально и публикуются после оформления сотрудничества.',
                 ContentBlock::ITEMS => [
@@ -680,8 +678,7 @@ final class ContentBlockSeeder extends Seeder
                 ContentBlock::SECTION => ContentSectionEnum::CONTACTS->value,
                 ContentBlock::TITLE => 'Связаться с Ассоциацией',
                 ContentBlock::SUBTITLE => 'Выберите тему обращения и заполните форму. Мы направим сообщение ответственному участнику команды.',
-                // Адрес заменить на корпоративный после его создания.
-                // Вымышленный адрес публиковать нельзя (помета документа).
+
                 ContentBlock::BODY => 'academybarista@ya.ru',
             ],
         ];

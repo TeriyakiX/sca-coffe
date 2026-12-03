@@ -20,22 +20,16 @@ final readonly class ContentBlockService
     {
     }
 
-    public final function list(string|null $section = null): Collection
+    public final function list(array $sections = []): Collection
     {
-        return $this->repository->list($section);
+        return $this->repository->list($sections);
     }
 
-    /**
-     * @throws ContentBlockNotFoundException
-     */
     public final function item(string $blockId): ContentBlock
     {
         return $this->repository->item($blockId) ?? throw new ContentBlockNotFoundException();
     }
 
-    /**
-     * @throws ContentBlockUpdateEmptyDataException|ContentBlockNotFoundException|ContentBlockUpdateFailedException
-     */
     public final function update(ContentBlock|string $block, ContentBlockUpdateDto $dto): ContentBlock
     {
         if (empty($dto->toArray())) {

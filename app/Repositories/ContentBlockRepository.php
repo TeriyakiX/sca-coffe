@@ -11,10 +11,10 @@ use Illuminate\Database\Eloquent\Collection;
 
 final readonly class ContentBlockRepository
 {
-    public final function list(string|null $section = null): Collection
+    public final function list(array $sections = []): Collection
     {
         return ContentBlock::query()
-            ->when($section, fn(ContentBlockQueryBuilder $builder) => $builder->bySection($section))
+            ->when($sections, fn(ContentBlockQueryBuilder $builder) => $builder->bySections($sections))
             ->ordered()
             ->get();
     }

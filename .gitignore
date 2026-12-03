@@ -25,3 +25,9 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# рабочие заметки, в репозиторий не идут
+handoff.md
+_work/
+pismo-hostingu.md
+handoff.old.md

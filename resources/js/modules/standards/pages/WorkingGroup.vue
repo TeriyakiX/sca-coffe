@@ -56,15 +56,7 @@
                             wide
                         />
                     </div>
-                    <label class="wg__consent">
-                        <input v-model="consent" type="checkbox" required />
-                        <span>
-                            Согласен на обработку персональных данных в соответствии с
-                            <RouterLink to="/page/privacy" target="_blank" class="wg__consent-link">
-                                политикой обработки персональных данных
-                            </RouterLink>.
-                        </span>
-                    </label>
+                    <VConsentCheckbox v-model="consent" />
                     <p v-if="formError" class="wg__error">{{ formError }}</p>
                     <button type="submit" class="btn btn--primary wg__submit" :disabled="!consent || sending">
                         {{ sending ? 'Отправляем…' : 'Отправить заявку' }}
@@ -97,6 +89,7 @@ import VContentSection from '@/shared/components/ui/VContentSection.vue'
 import VCheckList from '@/shared/components/ui/VCheckList.vue'
 import VIcon from '@/shared/components/ui/VIcon.vue'
 import VFormField from '@/shared/components/form/VFormField.vue'
+import VConsentCheckbox from '@/shared/components/form/VConsentCheckbox.vue'
 import { sendContactRequest } from '@/shared/api/catalog'
 import { extractErrors } from '@/shared/api/http'
 
@@ -141,8 +134,6 @@ const sent = ref(false)
 
 const label = (options, value) => options.find((o) => o.value === value)?.label ?? value
 
-// Заявка сохраняется как обращение с темой «рабочая группа»:
-// специальные поля собираются в структурированное сообщение.
 const buildMessage = () => [
     `Направление: ${label(directions, form.direction)}`,
     `Должность и место работы: ${form.role}`,
@@ -200,23 +191,6 @@ const reset = () => {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 18px;
-}
-
-.wg__consent {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    margin-top: 22px;
-    font-size: 14px;
-    line-height: 1.55;
-    color: rgba(26, 26, 26, 0.7);
-}
-
-.wg__consent input { margin-top: 3px; flex-shrink: 0; }
-
-.wg__consent-link {
-    color: var(--color-primary);
-    text-decoration: underline;
 }
 
 .wg__submit { margin-top: 22px; }

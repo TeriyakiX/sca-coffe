@@ -41,9 +41,8 @@ const load = async (slug) => {
         loading.value = false
     }
 
-    // У маршрута страницы нет своего meta.title — берём его из загруженных данных
     if (page.value?.title) {
-        document.title = `${page.value.title} — Ассоциация специалистов кофейной и чайной индустрии`
+        document.title = `${page.value.title} — Ассоциация специалистов и производителей кофейной и чайной индустрии`
     }
 }
 

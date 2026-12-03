@@ -25,7 +25,7 @@ final class ContentBlockController extends Controller
     public final function list(ContentBlockListRequest $request): JsonResponse
     {
         return $this->executeAction(
-            fn() => ContentBlockResource::collection($this->service->list($request->section())),
+            fn() => ContentBlockResource::collection($this->service->list($request->sections())),
             'responses/content.list',
         );
     }

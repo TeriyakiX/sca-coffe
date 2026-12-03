@@ -1,17 +1,19 @@
 <template>
     <transition name="cookie">
-        <div v-if="visible" class="cookie" role="dialog" aria-live="polite" aria-label="Использование cookies">
+        <div v-if="visible" class="cookie" role="dialog" aria-live="polite" aria-label="Файлы cookie">
             <div class="cookie__body">
                 <p class="cookie__text">
-                    Мы используем cookies, чтобы сайт работал корректно и чтобы понимать, какие разделы полезны посетителям.
-                    Продолжая пользоваться сайтом, вы соглашаетесь с
-                    <RouterLink to="/page/cookies" class="cookie__link">политикой использования cookies</RouterLink>
-                    и
-                    <RouterLink to="/page/privacy" class="cookie__link">политикой конфиденциальности</RouterLink>.
+                    Мы используем файлы cookie, необходимые для работы сайта, а с вашего согласия также
+                    Яндекс Метрику для анализа посещаемости. Подробнее в
+                    <RouterLink to="/page/privacy" class="cookie__link">Политике обработки персональных данных</RouterLink>.
                 </p>
                 <div class="cookie__actions">
-                    <button type="button" class="btn btn--sm btn--primary" @click="accept">Принять</button>
-                    <button type="button" class="btn btn--sm btn--outline" @click="decline">Только необходимые</button>
+                    <button type="button" class="btn btn--sm btn--primary cookie__btn" @click="decide(true)">
+                        Принять
+                    </button>
+                    <button type="button" class="btn btn--sm btn--outline cookie__btn" @click="decide(false)">
+                        Отклонить
+                    </button>
                 </div>
             </div>
         </div>
@@ -20,31 +22,30 @@
 <script setup>
 import { onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
-
-const STORAGE_KEY = 'acti-cookie-consent'
+import { loadMetrika, readCookieConsent, saveCookieConsent } from '@/shared/utils/cookieConsent'
 
 const visible = ref(false)
 
-// Решение храним локально: баннер показывается один раз на браузер,
-// как описано в политике использования cookies
-const save = (value) => {
-    try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({ value, at: new Date().toISOString() }))
-    } catch (e) {
-        // приватный режим может запрещать запись — тогда просто скрываем баннер
-    }
-
+const decide = (accepted) => {
+    saveCookieConsent(accepted)
     visible.value = false
+
+    if (accepted) {
+        loadMetrika()
+    }
 }
 
-const accept = () => save('accepted')
-const decline = () => save('necessary-only')
-
 onMounted(() => {
-    try {
-        visible.value = !localStorage.getItem(STORAGE_KEY)
-    } catch (e) {
+    const consent = readCookieConsent()
+
+    if (consent === null) {
         visible.value = true
+
+        return
+    }
+
+    if (consent === true) {
+        loadMetrika()
     }
 })
 </script>
@@ -93,6 +94,8 @@ onMounted(() => {
     gap: 10px;
 }
 
+.cookie__btn { min-width: 150px; }
+
 .cookie-enter-active,
 .cookie-leave-active { transition: opacity 0.25s ease, transform 0.25s ease; }
 
@@ -102,7 +105,7 @@ onMounted(() => {
 @media (max-width: 900px) {
     .cookie__body { flex-direction: column; align-items: stretch; gap: 16px; padding: 18px 20px; }
     .cookie__actions { flex-direction: column; }
-    .cookie__actions .btn { width: 100%; }
+    .cookie__btn { width: 100%; }
 }
 
 @media (max-width: 560px) {

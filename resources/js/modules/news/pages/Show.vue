@@ -11,7 +11,6 @@
         </VPageHero>
 
         <VContentSection alt>
-            <!-- Чек-лист документа: автор, дата публикации и дата обновления -->
             <p v-if="item.published_at || item.author" class="news-show__date">
                 <span v-if="item.author">{{ item.author }}</span>
                 <span v-if="item.author && item.published_at" class="news-show__sep">·</span>
@@ -45,7 +44,6 @@ const route = useRoute()
 const item = ref({})
 const loading = ref(true)
 
-// Дату обновления показываем, только если материал реально правили после публикации
 const showUpdated = computed(() => {
     const { published_at: published, updated_at: updated } = item.value
 
@@ -67,10 +65,8 @@ const load = async (slug) => {
         loading.value = false
     }
 
-    // Заголовок вкладки при переходе внутри сайта: у маршрута новости
-    // своего meta.title нет, поэтому выставляем его из загруженного материала
     if (item.value?.title) {
-        document.title = `${item.value.title} — Ассоциация специалистов кофейной и чайной индустрии`
+        document.title = `${item.value.title} — Ассоциация специалистов и производителей кофейной и чайной индустрии`
     }
 }
 

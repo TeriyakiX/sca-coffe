@@ -5,6 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
+    {{-- Иконка сайта: SVG для современных браузеров, PNG как запасной вариант --}}
+    <link rel="icon" type="image/svg+xml" href="{{ url('/images/logo.svg') }}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ url('/favicon-32.png') }}">
+    <link rel="icon" type="image/png" sizes="192x192" href="{{ url('/favicon-192.png') }}">
+    <link rel="apple-touch-icon" href="{{ url('/apple-touch-icon.png') }}">
+
     {{-- Мета отдаются сервером: поисковики и мессенджеры не выполняют JS,
          поэтому заголовок, который проставляет роутер, им недоступен --}}
     <title>{{ $meta['title'] }}</title>
