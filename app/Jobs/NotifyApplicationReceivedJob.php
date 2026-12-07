@@ -4,11 +4,12 @@ declare(strict_types=1);
 
 namespace App\Jobs;
 
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
+use Throwable;
 
-final class NotifyApplicationReceivedJob implements ShouldQueue
+final class NotifyApplicationReceivedJob
 {
     use Queueable;
 
@@ -21,14 +22,30 @@ final class NotifyApplicationReceivedJob implements ShouldQueue
 
     public final function handle(): void
     {
-        $recipient = config('association.notifications.applications_email');
+        $settings = config('association.notifications');
+        $recipient = $settings['applications_email'] ?? null;
 
         if (!$recipient) {
             return;
         }
 
-        Mail::raw($this->body, function ($message) use ($recipient) {
-            $message->to($recipient)->subject($this->subject);
-        });
+        try {
+            Mail::mailer($settings['mailer'] ?? 'sendmail')->raw(
+                $this->body,
+                function ($message) use ($recipient, $settings) {
+                    $message
+                        ->to($recipient)
+                        ->subject($this->subject)
+                        ->from(
+                            $settings['from_address'] ?? 'no-reply@acti-russia.ru',
+                            $settings['from_name'] ?? 'Сайт Ассоциации',
+                        );
+                },
+            );
+        } catch (Throwable $e) {
+            Log::error('Не отправлено уведомление о заявке: ' . $e->getMessage(), [
+                'subject' => $this->subject,
+            ]);
+        }
     }
 }
