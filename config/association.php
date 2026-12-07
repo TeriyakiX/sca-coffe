@@ -6,7 +6,7 @@ return [
     'notifications' => [
         'applications_email' => env('ASSOCIATION_APPLICATIONS_EMAIL', 'academybarista@ya.ru'),
 
-        'mailer' => env('ASSOCIATION_MAIL_MAILER', 'sendmail'),
+        'mailer' => env('ASSOCIATION_MAIL_MAILER', 'php'),
 
         'from_address' => env('ASSOCIATION_MAIL_FROM', 'no-reply@acti-russia.ru'),
 
